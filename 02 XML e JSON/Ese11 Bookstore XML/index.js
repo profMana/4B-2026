@@ -10,37 +10,78 @@ const details = detailsView.querySelector(".details")
 const pageLabel = detailsView.querySelector("span")
 
 const addView = document.getElementById("add-view");
-const newBook = addView.querySelector(".details")
+ 
 
+// voci della navbar superiore
 const headerButtons = document.getElementsByClassName("headerBtn")
 const btnListView = headerButtons[0]
 const btnDetailsView = headerButtons[1]
 const btnAddView = headerButtons[2]
 const btnSave = headerButtons[3]
 
+// pulsanti di navigazione dei dettagli
+const navButtons = detailsView.querySelectorAll("button")
+const btnPrimo = navButtons[0]
+const btnIndietro = navButtons[1]
+const btnAvanti = navButtons[2]
+const btnUltimo = navButtons[3]
+const btnElimina = navButtons[4]
+
 let id, titolo, categoria, lingua, autori, anno, prezzo
 let detailIndex = 0
 
-// carico il bookstore
+// caricamento del bookstore
 let bookstore = localStorage.getItem("bookstore")
 if (!bookstore)
     bookstore = datiIniziali
 console.log(bookstore)
-
-// parsing del bookstore
 const parser = new DOMParser()
 const xmlDoc = parser.parseFromString(bookstore, "text/xml")
-
-// prendiamo xmlroot
 const xmlRoot = xmlDoc.firstElementChild
 
-// gestiamo i pulsanti della toolbar
+// Listener di evento
+// pulsanti della toolbar
 btnListView.addEventListener("click", showList)
 btnDetailsView.addEventListener("click", showDetails)
 btnAddView.addEventListener("click", showAdd)
+// pulsanti di navigazione dei dettagli
+for (const btn of navButtons)
+    btn.addEventListener("click", navigaDettagli)
 
-// carichiamo i libri
+
+// AVVIO : carichiamo i libri
 showList()
+
+function showList() {
+    reset()
+    listView.style.display = ""
+    btnListView.classList.add("active")
+    loadBooks()
+}
+
+function showDetails() {
+    reset()
+    detailsView.style.display = ""
+    btnDetailsView.classList.add("active")
+    loadDetails()
+}
+
+function showAdd() {
+    reset()
+    addView.style.display = ""
+    btnAddView.classList.add("active")
+}
+
+function reset() {
+    for (const div of container.children) {
+        div.style.display = "none"
+    }
+    for (const btn of headerButtons) {
+        btn.classList.remove("active")
+    }
+}
+
+ /* ************************************ */
 
 function loadBooks() {
     tBody.innerHTML = ""
@@ -98,12 +139,20 @@ function loadDetails() {
         createDetailLine("Autori", autori)
         createDetailLine("Anno", anno)
         createDetailLine("Prezzo", prezzo)
+        abilitaPulsanti(true)
+    }
+    else{
+        abilitaPulsanti(false)
     }
 }
 
 function createDetailLine(key, value) {
     let lbl = document.createElement("label")
-    lbl.textContent = key
+    lbl.textContent = key +  ": "
+    // details.append(lbl)
+    let p = document.createElement("p")
+    p.textContent = value,
+    details.append(lbl, p)
 }
 
 function readFields(book) {
@@ -122,31 +171,37 @@ function readFields(book) {
     console.log(id, titolo, categoria, lingua, autori, anno, prezzo)
 }
 
-function showList() {
-    reset()
-    listView.style.display = ""
-    btnListView.classList.add("active")
-    loadBooks()
-}
-
-function showDetails() {
-    reset()
-    detailsView.style.display = ""
-    btnDetailsView.classList.add("active")
+function navigaDettagli(){
+    switch(this.textContent){
+        case "Primo":
+            detailIndex=0
+            break;
+        case btnIndietro.textContent :
+            if(detailIndex>0)
+                detailIndex--
+            break;
+        case btnAvanti.textContent :
+            // se length è 10, gli indici vanno da 0 a 9 per cui l'ultimo è il 9
+            if(detailIndex < xmlRoot.children.length -1 )
+                detailIndex++
+            break;
+        case btnUltimo.textContent :
+            detailIndex=xmlRoot.children.length -1 
+            break;
+        case btnElimina.textContent :
+            deleteBook(xmlRoot.children[detailIndex])
+            break;
+    }
     loadDetails()
 }
 
-function showAdd() {
-    reset()
-    addView.style.display = ""
-    btnAddView.classList.add("active")
+function deleteBook(book){
+    book.remove()
+    detailIndex = 0
 }
 
-function reset() {
-    for (const div of container.children) {
-        div.style.display = "none"
-    }
-    for (const btn of headerButtons) {
-        btn.classList.remove("active")
+function abilitaPulsanti(enabled){
+    for (const btn of navButtons){
+        btn.disabled = !enabled
     }
 }
