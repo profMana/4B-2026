@@ -10,6 +10,7 @@ const details = detailsView.querySelector(".details")
 const pageLabel = detailsView.querySelector("span")
 
 const addView = document.getElementById("add-view");
+const btnAdd = addView.querySelector(".button")
  
 
 // voci della navbar superiore
@@ -31,12 +32,12 @@ let id, titolo, categoria, lingua, autori, anno, prezzo
 let detailIndex = 0
 
 // caricamento del bookstore
-let bookstore = localStorage.getItem("bookstore")
-if (!bookstore)
-    bookstore = datiIniziali
-console.log(bookstore)
+let xmlBookstore = localStorage.getItem("bookstore")
+if (!xmlBookstore)
+    xmlBookstore = datiIniziali
+// console.log(xmlBookstore)
 const parser = new DOMParser()
-const xmlDoc = parser.parseFromString(bookstore, "text/xml")
+const xmlDoc = parser.parseFromString(xmlBookstore, "text/xml")
 const xmlRoot = xmlDoc.firstElementChild
 
 // Listener di evento
@@ -124,6 +125,10 @@ function loadBooks() {
         btn.textContent = "Delete"
         td.append(btn)
         tr.append(td)
+        btn.addEventListener("click", function(){
+            deleteBook(book)
+            showList()
+        })
     }
 }
 
@@ -140,9 +145,11 @@ function loadDetails() {
         createDetailLine("Anno", anno)
         createDetailLine("Prezzo", prezzo)
         abilitaPulsanti(true)
+        pageLabel.textContent = (detailIndex + 1) + "/" + xmlRoot.children.length
     }
     else{
         abilitaPulsanti(false)
+        pageLabel.textContent = "/"
     }
 }
 
@@ -205,3 +212,43 @@ function abilitaPulsanti(enabled){
         btn.disabled = !enabled
     }
 }
+
+btnAdd.addEventListener("click", function(){
+    const book = xmlDoc.createElement("book")
+    book.setAttribute("category", txtCategoria.value)
+    xmlRoot.append(book)
+
+    const id = xmlDoc.createElement("id")
+    id.textContent = txtId.value
+    book.append(id)
+
+    const title = xmlDoc.createElement("title")
+    title.textContent = txtTitolo.value
+    title.setAttribute("lang", txtLingua.value)
+    book.append(title)
+    
+    const authorsString =  txtAutori.value
+    const authors = authorsString.split(" - ")
+    for (const author of authors ){
+        const authorTag = xmlDoc.createElement("author")
+        authorTag.textContent = author
+        book.append(authorTag)
+    }
+
+    const year = xmlDoc.createElement("year")
+    year.textContent = txtAnno.value
+    book.append(year)
+
+    const price = xmlDoc.createElement("price")
+    price.textContent = txtPrezzo.value
+    book.append(price)
+
+    showList()
+})
+
+btnSave.addEventListener("click", function(){
+    const serializer = new XMLSerializer()
+    const xmlBookstore = serializer.serializeToString(xmlDoc)
+    localStorage.setItem("bookstore", xmlBookstore)
+    alert("Dati Salvati correttamente")
+})
