@@ -1,41 +1,37 @@
 "use strict"
-
-let currentPage = 0
-
+// table
 const opts = document.querySelectorAll("#optWrapper input")
 const table = document.querySelector(".list")
 const tbody = table.querySelector("tbody")
-const pageBtns = document.querySelectorAll("#pageButtons input")
-const nPag = document.getElementById("nPagina")
+// details
 const details = document.getElementById("details")
+const navBtns = document.querySelectorAll("#navButtons input")
+const navLabel = document.getElementById("navLabel")
+// utility buttons
+const utilityBtns = document.querySelectorAll("#utilityButtons input")
+// addNew
+const modal = document.getElementById('addNewModal');
 
 
-const people = loadData()
+// Events
+
+
+// Avvio
+let currentIndex = 0
+const people = loadData();
 displayData()
 
-/* ***************************** */
-
 function loadData(){
-    let peopleString = localStorage.getItem("people")
-    if(!peopleString)
-        peopleString = peopleStorage
-    // trasformo da stringa a Object
-    return JSON.parse(peopleString)
+	let peopleString = localStorage.getItem("people");
+	if (!peopleString) 
+		peopleString = datiIniziali
+	return JSON.parse(peopleString)
 }
 
-function displayData(){
-    tbody.innerHTML = ""
-    // Questa istruzione non è corretta perchè querySelector DEVE
-    // essere applicato ad un singolo elemento del DOM.
-    // Non può essere applicato ad un vettore
-    const gender = opts.querySelector(":checked").value
-    console.log(gender)
 
-    for (let i=0; i<6; i++){
-        let person = people[i]
+function displayData() {
+	tbody.innerHTML=""
+	
+	// const gender = opts.querySelector(":checked").value - NOK
 
-
-    }
 }
- 
-
