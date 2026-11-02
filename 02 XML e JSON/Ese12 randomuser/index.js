@@ -21,6 +21,7 @@ opts[1].addEventListener("click", displayData)
 navBtns.forEach(function (button) {
 	button.addEventListener("click", naviga)
 })
+utilityBtns[0].addEventListener("click", eliminaPerNazione)
 
 
 // Dati filtrati
@@ -141,8 +142,14 @@ function naviga() {
 }
 
 function removePerson(person) {
-	// NOK: non va cancellato da filteredData, ma da people
-	let index = filteredData.indexOf(person)
-	filteredData.splice(index, 1)
+	// person non va cancellato da filteredData, ma da people
+	let index = people.indexOf(person)
+	people.splice(index, 1)
+	alert(getName(person.name) + " rimosso correttamente")
 	displayData()
+}
+
+function eliminaPerNazione(){
+	const nazione = prompt ("Inserire una nazione")
+	const natPeople = people.filter()
 }
