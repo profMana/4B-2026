@@ -17,11 +17,13 @@ const modal = document.getElementById('addNewModal');
 // Events
 opts[0].addEventListener("click", displayData)
 opts[1].addEventListener("click", displayData)
-
 navBtns.forEach(function (button) {
 	button.addEventListener("click", naviga)
 })
 utilityBtns[0].addEventListener("click", eliminaPerNazione)
+utilityBtns[1].addEventListener("click", ordina)
+utilityBtns[2].addEventListener("click", salva)
+utilityBtns[3].addEventListener("click", addNew)
 
 
 // Dati filtrati
@@ -30,7 +32,7 @@ let currentIndex = 0
 
 
 // Avvio
-const people = loadData();
+let people = loadData();
 displayData()
 
 
@@ -150,6 +152,31 @@ function removePerson(person) {
 }
 
 function eliminaPerNazione(){
-	const nazione = prompt ("Inserire una nazione")
-	const natPeople = people.filter()
+	const nazione = prompt("Inserire una nazione").toUpperCase()
+	let length1 = people.length
+	people = people.filter(function(person){
+		return person.nat != nazione
+	})
+	let length2 = people.length
+	if(length1 == length2)
+		alert("Non ci sono persone appartenenti alla nazione " + nazione)
+	else{
+		alert(`Eliminate correttamente ${length1-length2} persone`)
+		displayData()
+		console.log(length2)
+		if (length2==0)
+			utilityBtns[0].disabled=true
+	}	
+}
+
+function ordina(){
+
+}
+
+function salva(){
+
+}
+
+function addNew(){
+
 }
