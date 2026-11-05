@@ -23,7 +23,8 @@ navBtns.forEach(function (button) {
 utilityBtns[0].addEventListener("click", eliminaPerNazione)
 utilityBtns[1].addEventListener("click", ordina)
 utilityBtns[2].addEventListener("click", salva)
-utilityBtns[3].addEventListener("click", addNew)
+utilityBtns[3].addEventListener("click", function () { modal.showModal() })
+btnSalva.addEventListener("click", addNew)
 
 
 // Dati filtrati
@@ -105,6 +106,10 @@ function getName(personName) {
 	return `${personName.first} ${personName.last}`
 }
 
+function getNameForSort(personName) {
+	return `${personName.last} ${personName.first}`
+}
+
 function showDetails(person) {
 	detailsContainer.style.display = ""
 	details.innerHTML = ""
@@ -112,6 +117,7 @@ function showDetails(person) {
 	p.textContent = person.email
 	details.append(p)
 	let img = document.createElement("img")
+	img.style.maxWidth = "150px"
 	img.src = person.picture.large
 	details.append(img)
 	p = document.createElement("p")
@@ -151,32 +157,112 @@ function removePerson(person) {
 	displayData()
 }
 
-function eliminaPerNazione(){
+function eliminaPerNazione() {
 	const nazione = prompt("Inserire una nazione").toUpperCase()
 	let length1 = people.length
-	people = people.filter(function(person){
+	people = people.filter(function (person) {
 		return person.nat != nazione
 	})
 	let length2 = people.length
-	if(length1 == length2)
+	if (length1 == length2)
 		alert("Non ci sono persone appartenenti alla nazione " + nazione)
-	else{
-		alert(`Eliminate correttamente ${length1-length2} persone`)
+	else {
+		alert(`Eliminate correttamente ${length1 - length2} persone`)
 		displayData()
 		console.log(length2)
-		if (length2==0)
-			utilityBtns[0].disabled=true
-	}	
+		if (length2 == 0)
+			utilityBtns[0].disabled = true
+	}
 }
 
-function ordina(){
-
+let a_z = true
+function ordina() {
+	people.sort(function (item1, item2) {
+		let n1 = getNameForSort(item1.name)
+		let n2 = getNameForSort(item2.name)
+		return a_z ? n1.localeCompare(n2) : n2.localeCompare(n1)
+	})
+	displayData()
+	a_z = !a_z
 }
 
-function salva(){
-
+function salva() {
+	let data = JSON.stringify(people)
+	// localStorage.setItem("people", data)
+	// localStorage["people"] = data
+	localStorage.people = data
+	alert("Dati salvati correttamente")
 }
 
-function addNew(){
+function addNew() {
+	// controllo validità dati
+	let inputData = modal.getElementsByTagName("input")
 
+	// inputData.forEach(function (input) {
+	// 	if (input.value.trim() == "") {
+	// 		badData = true
+	// 		return false // così non funziona perchè il for... each non può essere interrotto
+	// 	}
+	// })
+
+	for (const input of inputData) {
+		if (input.value.trim() == "") {
+			alert("Dati incompleti")
+			return
+		}
+	}
+	// controllo correttezza male/female
+	if (txtGender.value != "male" && txtGender.value != "female") {
+		alert("Controllare il genere")
+		return
+	}
+
+	// salvataggio
+	let person = {
+		"gender": txtGender.value,
+		"name": {
+			"title": txtGender.value == "male" ? "mr" : "miss",
+			"first": txtFirst.value,
+			"last": txtLast.value
+		},
+		"location": {
+			"street": "",
+			"city": txtCity.value,
+			"state": txtState.value,
+			"postcode": 0
+		},
+		"email": txtEmail.value,
+		"login": {
+			"username": "",
+			"password": "",
+			"salt": "",
+			"md5": "",
+			"sha1": "",
+			"sha256": ""
+		},
+		"dob": "",
+		"registered": "",
+		"phone": txtPhone.value,
+		"cell": txtPhone.value,
+		"id": {
+			"name": "",
+			"value": null
+		},
+		"picture": {
+			"large": "https://media.istockphoto.com/id/1288129985/vector/missing-image-of-a-person-placeholder.jpg",
+			"medium": "https://media.istockphoto.com/id/1288129985/vector/missing-image-of-a-person-placeholder.jpg",
+			"thumbnail": "https://media.istockphoto.com/id/1288129985/vector/missing-image-of-a-person-placeholder.jpg"
+		},
+		"nat": txtNat.value
+	}
+	people.push(person)
+	modal.close()
+
+	salva()
+	displayData()
+
+	// pulisco i dati
+	for (const input of inputData) {
+		input.value = ""
+	}
 }
