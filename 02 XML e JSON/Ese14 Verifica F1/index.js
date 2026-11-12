@@ -68,11 +68,13 @@ function caricaPiloti() {
         if (!scuderiaSelezionata || scuderiaSelezionata == key) {
             const item = scuderie[key];
             for (const pilota of item.piloti) {
-                let num = pilota.numero
-                let nome = pilota.nome
-                let nazione = pilota.nazione
-                let scuderia = key
-                creaRigaTabella(num, nome, nazione, scuderia)
+				if(nazioniSelezionate.length==0 ||  nazioniSelezionate.includes(pilota.nazione)) {
+					let num = pilota.numero
+					let nome = pilota.nome
+					let nazione = pilota.nazione
+					let scuderia = key
+					creaRigaTabella(num, nome, nazione, scuderia)
+				}
             }
         }
     }

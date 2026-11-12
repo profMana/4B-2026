@@ -46,6 +46,5 @@ function visualizza(...items){
             img.src = "./img/" + item
         }
     })
-
 }
 
