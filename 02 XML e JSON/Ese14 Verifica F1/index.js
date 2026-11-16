@@ -3,6 +3,7 @@
 let scuderie = {}
 
 const tbody = document.getElementsByTagName("tbody")[0]
+const btnTutti = divPiloti.querySelector("button")
 
 loadData()
 
@@ -89,6 +90,10 @@ function creaRigaTabella(...params) {
             let span = document.createElement("span")
             span.textContent = params[i]
             td.append(span)
+            span.addEventListener("click", function(){
+                // visualizzaDettagli(nomeScuderia, nomePilota)
+                visualizzaDettagli(params[3], params[1])
+            })
         }
         else {
             td.textContent = params[i]
@@ -96,3 +101,47 @@ function creaRigaTabella(...params) {
         tr.append(td)
     }
 }
+
+// Gestione TUTTI
+btnTutti.addEventListener("click", function(){
+    lstScuderie.selectedIndex=-1
+    const chks = divNazioni.querySelectorAll("input[type=checkbox]:checked")
+    for (const chk of chks){
+        chk.checked=false
+    }
+    caricaPiloti()
+})
+
+
+// Dettagli
+function visualizzaDettagli(nomeScuderia, nomePilota){
+    const scuderia = scuderie[nomeScuderia]
+    const pilota = scuderia.piloti.find(function(pilota){
+        // ritorna il primo pilota che soddisfa la condizione indicata
+        return pilota.nome == nomePilota
+    })
+    divDettagli.innerHTML=""
+    divDettagli.style.display="flex"
+
+    // immagine
+    const img = document.createElement("img")
+    divDettagli.append(img)
+    img.src=`./img/${pilota.nome}.jpg`
+    img.onerror = function(){
+        img.src="./img/user.png"
+    }
+
+
+    const div = document.createElement("div")
+    divDettagli.append(div)
+
+    let p = document.createElement("p")
+    div.append(p)
+    p.innerHTML = `<b>${pilota.numero}-${pilota.nome}</b>`
+
+    p = document.createElement("p")
+    div.append(p)
+
+}
+
+
