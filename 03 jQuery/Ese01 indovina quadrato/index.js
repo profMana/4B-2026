@@ -22,32 +22,28 @@ $("#btnStart").on("click", function(){
     msgBox.text("Indovina il quadrato giusto")
 })
 
+
 boxes.on("click", function(){
+	console.log("clicked")
     if(!quadratoSegreto){
          msgBox.text("Prima devi premere il pulsante GIOCA")
          return;
     }
     
-    // Eseguo il confronto tramite js
-    // .matches non può essere usato perchè accetta solo stringhe
-    // if(this.matches(quadratoSegreto)){
-    if(this == quadratoSegreto){
+    // matches non accetta oggetti
+	if(this == quadratoSegreto){
+	// if ($(this).is(quadratoSegreto))
        msgBox.text("Bravo hai indovinato")
-       $(this).css("border-color", "green")
+       $(this).css("border-color", "green").text("✅")
     }
     else{
         msgBox.text("Sbagliato, Riprova")
-        $(this).css("border-color", "red")
-               .text("X")
-               .off("click")
-        // $(this).text("X")
-        
+        $(this).css("border-color", "red").text("❌")        
     }
+	$(this).off("click")
 
     
-
 })
-
 
 
 
