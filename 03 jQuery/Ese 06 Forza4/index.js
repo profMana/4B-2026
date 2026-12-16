@@ -47,7 +47,6 @@ function discesa(){
     for(riga=0;riga<RIGHE; riga++){
         const div=$(`#div-${riga}-${colonna}`)
         if(div.prop("occupato")){
-           
             break; 
         }
 
@@ -69,14 +68,36 @@ function discesa(){
         "top": 60*riga+5
         // "left": colonna*60+5
     }
+    
+    cambiaTurno()
+    $(this).css("backgroundColor", turno)
+    header.children().off("click")
+
     $("<div>")
     .addClass("pedina")
     .css(posIniziale)
     .appendTo(wrapper)
     .animate(posFinale, riga*200, function(){
-        $(`#div-${riga}-${colonna}`).prop(occupato, true)
+        $(`#div-${riga}-${colonna}`).prop("occupato", true)
+        if(controllaVincita()){
+            alert("bravo hai vinto")
+        }
+        else{
+            header.children().on("click", discesa)
+        }
     })
+
 }
 
+function cambiaTurno(){
+    if(turno==GIALLO)
+        turno=ROSSO
+    else
+        turno=GIALLO
+}
+
+function controllaVincita(){
+    return false
+}
 
 
