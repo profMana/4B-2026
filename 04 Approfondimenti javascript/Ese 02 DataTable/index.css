@@ -1,0 +1,86 @@
+body {
+    background: #f7f7f7;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+#btnLoad {
+    float: right;
+}
+
+
+/* ******** Personalizzazione di grid.js ******* */
+.gridjs-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Intestazione della tabella (th) */
+th.gridjs-th {
+    background-color: #1e293b; /* Blu scuro / ardesia */
+    color: #ffffff;
+    border-color: #334155;
+    font-weight: 600;
+}
+
+/* Hover sull'intestazione ordinabile */
+th.gridjs-th-sort:hover {
+    background-color: #334155;
+}
+
+/* Celle del corpo tabella (td) */
+td.gridjs-td {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+    padding: 10px 14px;
+}
+
+/* Effetto righe alternate (Zebra striping) */
+tr.gridjs-tr:nth-child(even) td.gridjs-td {
+    background-color: #f8fafc;
+}
+
+/* Effetto passaggio del mouse sulla riga (Hover) */
+tr.gridjs-tr:hover td.gridjs-td {
+    background-color: #e0f2fe; /* Azzurro chiaro */
+}
+
+/* Barra di ricerca */
+input.gridjs-search-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+input.gridjs-search-input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+}
+
+/* Pulsanti della paginazione */
+.gridjs-pages button {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.gridjs-pages button:hover {
+    background-color: #e1e5e9;
+}
+
+/* Pulsante della pagina attiva corrente */
+.gridjs-pages button.gridjs-currentPage {
+    border-color: #0284c7;
+    font-weight: bold;
+	font-size:1.1em;
+}
+
+/* Footer della tabella (riepilogo + pulsanti) */
+.gridjs-footer {
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+
