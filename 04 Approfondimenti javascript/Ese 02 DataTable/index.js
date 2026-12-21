@@ -1,13 +1,15 @@
 "use strict"
 
 let tabUsers = document.getElementById("tabUsers")
-let tabUsersContent=null;
+let tabUsersContent = null;
 
 
 const gridOptions = {
 	columns:[
 		// definisco a quale chiave del json devono essere collegate le colonne
 		// e quale valore usare all'interno del TH corrispondente
+		// la chiave name indica cosa visualizzare nell'intestazione,
+		// mentre la chiave id indica il campo da visualizzare
 		{ id: "id", name: "ID" },
 		{ id: "nome", name: "Nome" },
         { id: "email", name: "Email" },
@@ -24,14 +26,15 @@ const gridOptions = {
 				const id = row.cells[0].data;
 				// salvo l'id dell'utente dentro data-id
 				return gridjs.html(
-					`<input type="checkbox" class="row-check" 
-											   data-id="${id}" />`
+					`<input type="checkbox" class="row-check" data-id="${id}" />`
 				)							   
 			}
 		}
 	],
+	// search che funziona su tutti i campi
 	search: true,
-	sort: true,   // ordinamento su tutte le colonne tranne quelle sort:false
+	// ordinamento su tutte le colonne tranne quelle sort:false
+	sort: true,
 	
 	// Paginazione a 5 righe per pagina
 	pagination: {
@@ -65,21 +68,24 @@ function loadTable(){
 	    // cancello il contenuto html di tabUsers
 	    tabUsersContent.destroy();	  
     }
-	// gridOptions["data"] = data
-    tabUsersContent = new gridjs.Grid({data:data}).render(tabUsers)
+	gridOptions["data"] = data
+	//Così mette l'header, i check e i dati
+    tabUsersContent = new gridjs.Grid(gridOptions).render(tabUsers)
+	
+	//Così mette solo i dati
+    //tabUsersContent = new gridjs.Grid({data:data}).render(tabUsers)
 }	
 
 
 // delegated event sugli elementi con classe .row-check
 tabUsers.addEventListener("change", function (e) {
 	if (e.target && e.target.classList.contains("row-check")) {
-		const id = e.target.dataset.id	
+		const id = e.target.dataset.id
 		if(e.target.checked)
 			alert("Record selezionato " + id);
 		else 
 			alert("Record deselezionato " + id);
 	}
 });
-
 
 btnLoad.addEventListener("click", loadTable)

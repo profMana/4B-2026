@@ -24,18 +24,19 @@ const qrOptions =  {
 
 function generateQR(){	
     const text = qrText.value.trim();
-    const size = parseInt(qrSize.value);
+    const size = Number(qrSize.value);
 	
     if(!text) {
-        alert("Inserisci ub testo o un URL valido");
+        alert("Inserisci un testo o un URL valido");
         return; 
     }
 	qrOptions["width"] = size
 	qrOptions["height"] = size
 	// se la dimensione è fissa questo può essere fatto all'esterno
+	qrContainer.innerHTML = ""
 	const qrcode = new QRCode(qrContainer, qrOptions);	
-	// qrcode.clear();
 	qrcode.makeCode(text);
+	//qrcode.clear(); ?
 }
 
 
